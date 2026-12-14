@@ -4,42 +4,94 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="shortcut icon" href="images//videoslogo/vip.png">
-    <title>الدخول والاشتراك</title>
+    <title>VipClub - الدخول والاشتراك</title>
     <!-- إضافة Firebase -->
     <script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-app.js"></script>
     <script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-database.js"></script>
     
     <style>
-        :root { --primary: #6366f1; --secondary: #a855f7; --bg: #f8fafc; }
+        :root { 
+            --primary: #f97316; 
+            --primary-hover: #ea580c;
+            --secondary: #dc2626; 
+            --gold: #fbbf24;
+            --dark: #1a0b05;
+            --bg: #0a0503;
+            --card-bg: #1c0f08;
+            --text-main: #fef3c7;
+            --text-dim: #d4a373;
+            --fire-glow: rgba(249, 115, 22, 0.35);
+        }
+
         body { 
-            font-family: 'Segoe UI', sans-serif; 
-            background: linear-gradient(135deg, #e0e7ff 0%, #f3e8ff 100%); 
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; 
+            background: radial-gradient(circle at 80% 10%, #2a1108 0%, #0a0503 60%);
             display: flex; 
             justify-content: center; 
             align-items: center; 
             min-height: 100vh; 
             margin: 0; 
+            color: var(--text-main);
         }
+
+        body::before {
+            content: "";
+            position: fixed;
+            inset: 0;
+            background: radial-gradient(circle at 80% 10%, rgba(249,115,22,0.15), transparent 45%),
+                        radial-gradient(circle at 20% 80%, rgba(220,38,38,0.10), transparent 45%);
+            pointer-events: none;
+            z-index: 0;
+        }
+
         .card { 
-            background: white; 
+            position: relative;
+            z-index: 1;
+            background: var(--card-bg); 
             padding: 30px; 
             border-radius: 20px; 
-            box-shadow: 0 10px 25px rgba(0,0,0,0.05); 
+            box-shadow: 0 20px 50px rgba(0,0,0,0.6), 0 0 40px var(--fire-glow); 
             width: 100%; 
             max-width: 400px; 
+            border: 1px solid #3b1d0f;
         }
-        h2 { text-align: center; color: var(--primary); margin-bottom: 20px; }
+
+        h2 { 
+            text-align: center; 
+            color: var(--gold); 
+            margin-bottom: 20px; 
+            font-size: 1.5rem;
+        }
+
         .form-group { margin-bottom: 12px; }
-        label { display: block; margin-bottom: 5px; font-weight: 600; font-size: 0.85em; }
+        label { 
+            display: block; 
+            margin-bottom: 5px; 
+            font-weight: 600; 
+            font-size: 0.85em; 
+            color: var(--text-main);
+        }
+
         input, select { 
             width: 100%; 
             padding: 10px; 
-            border: 2px solid #e2e8f0; 
+            border: 2px solid #3b1d0f; 
             border-radius: 8px; 
             box-sizing: border-box; 
             transition: 0.3s; 
+            background: #0a0503; 
+            color: var(--text-main);
+            font-family: inherit;
         }
-        input:focus { border-color: var(--primary); outline: none; }
+
+        input:focus, select:focus { 
+            border-color: var(--primary); 
+            outline: none;
+            box-shadow: 0 0 10px var(--fire-glow);
+        }
+
+        input::placeholder { color: var(--text-dim); }
+
         button { 
             width: 100%; 
             padding: 12px; 
@@ -50,25 +102,86 @@
             font-weight: bold; 
             cursor: pointer; 
             margin-top: 15px; 
+            font-family: inherit;
+            font-size: 1rem;
+            transition: 0.3s;
+            box-shadow: 0 4px 15px rgba(249, 115, 22, 0.4);
         }
-        .switch-btn { text-align: center; margin-top: 15px; font-size: 0.9em; color: #64748b; }
-        .switch-link { color: var(--primary); cursor: pointer; text-decoration: underline; font-weight: bold; }
+
+        button:hover { 
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(249, 115, 22, 0.6);
+        }
+
+        #loginForm button { 
+            background: linear-gradient(to right, #10b981, #059669); 
+            box-shadow: 0 4px 15px rgba(16, 185, 129, 0.4);
+        }
+
+        #loginForm button:hover {
+            box-shadow: 0 8px 25px rgba(16, 185, 129, 0.6);
+        }
+
+        .switch-btn { 
+            text-align: center; 
+            margin-top: 15px; 
+            font-size: 0.9em; 
+            color: var(--text-dim); 
+        }
+
+        .switch-link { 
+            color: var(--primary); 
+            cursor: pointer; 
+            text-decoration: underline; 
+            font-weight: bold; 
+            transition: 0.3s;
+        }
+
+        .switch-link:hover { 
+            color: var(--gold); 
+        }
+
         .hidden { display: none; }
+
         .message {
             padding: 10px;
             margin-bottom: 15px;
             border-radius: 8px;
             text-align: center;
             font-weight: 600;
+            font-size: 0.9rem;
         }
-        .success { background: #d1fae5; color: #065f46; }
-        .error { background: #fee2e2; color: #991b1b; }
+
+        .success { 
+            background: rgba(16, 185, 129, 0.2); 
+            color: #34d399; 
+            border: 1px solid rgba(16, 185, 129, 0.4);
+        }
+
+        .error { 
+            background: rgba(239, 68, 68, 0.2); 
+            color: #f87171; 
+            border: 1px solid rgba(239, 68, 68, 0.4);
+        }
     </style>
 </head>
 <body>
 
 <div class="card" id="formCard">
-    <div id="registerSection">
+    <!-- تسجيل الدخول (افتراضي) -->
+    <div id="loginSection">
+        <h2>تسجيل الدخول</h2>
+        <div id="loginMessage"></div>
+        <form id="loginForm">
+            <div class="form-group"><label>اسم المستخدم</label><input type="text" id="loginUser" required></div>
+            <div class="form-group"><label>كلمة المرور</label><input type="password" id="loginPass" required></div>
+            <button type="submit">دخول</button>
+        </form>
+        <div class="switch-btn">ليس لديك حساب؟ <span class="switch-link" onclick="toggleForm()">إنشاء حساب جديد</span></div>
+    </div>
+
+    <!-- إنشاء حساب (مخفي افتراضياً) -->
+    <div id="registerSection" class="hidden">
         <h2>إنشاء حساب جديد</h2>
         <div id="messageDiv"></div>
         <form id="regForm">
@@ -89,21 +202,10 @@
         </form>
         <div class="switch-btn">لديك حساب؟ <span class="switch-link" onclick="toggleForm()">سجل دخولك هنا</span></div>
     </div>
-
-    <div id="loginSection" class="hidden">
-        <h2>تسجيل الدخول</h2>
-        <div id="loginMessage"></div>
-        <form id="loginForm">
-            <div class="form-group"><label>اسم المستخدم</label><input type="text" id="loginUser" required></div>
-            <div class="form-group"><label>كلمة المرور</label><input type="password" id="loginPass" required></div>
-            <button type="submit" style="background: #10b981;">دخول</button>
-        </form>
-        <div class="switch-btn">ليس لديك حساب؟ <span class="switch-link" onclick="toggleForm()">إنشاء حساب جديد</span></div>
-    </div>
 </div>
 
 <script>
-// 🔥 إعدادات Firebase - جديدة (بتاعة مشروع stvipclub)
+// 🔥 إعدادات Firebase
 const firebaseConfig = {
     apiKey: "AIzaSyAX0jz_yOGagteO5R5ZHji1ZG44fk--Zvs",
     authDomain: "stvipclub.firebaseapp.com",
@@ -125,7 +227,7 @@ try {
     console.log('✅ Firebase متصل بنجاح');
 } catch (error) {
     console.error('❌ خطأ في الاتصال:', error);
-    showMessage('❌ خطأ في الاتصال بقاعدة البيانات', 'error');
+    showMessage('❌ خطأ في الاتصال بقاعدة البيانات', 'error', 'loginMessage');
 }
 
 function toggleForm() {
@@ -145,9 +247,8 @@ function clearMessages() {
     document.getElementById('loginMessage').innerHTML = '';
 }
 
-// ===== دالة إنشاء ID رقمي (مطابق للصفحة الرئيسية والإدارة) =====
+// ===== دالة إنشاء ID رقمي =====
 function generateNumericId() {
-    // إنشاء ID مكون من 6 أرقام
     return Math.floor(100000 + Math.random() * 900000);
 }
 
@@ -156,20 +257,12 @@ async function checkDeletedUser(username, numericId = null) {
     if (!database) return false;
     
     try {
-        // التحقق من جدول المستخدمين المحذوفين
         const snapshot = await database.ref('deleted_users').orderByChild('username').equalTo(username).once('value');
+        if (snapshot.exists()) return true;
         
-        if (snapshot.exists()) {
-            // اسم المستخدم محذوف من قبل
-            return true;
-        }
-        
-        // التحقق باستخدام numericId إذا كان موجوداً
         if (numericId) {
             const idSnapshot = await database.ref('deleted_users').orderByChild('numericId').equalTo(numericId).once('value');
-            if (idSnapshot.exists()) {
-                return true;
-            }
+            if (idSnapshot.exists()) return true;
         }
         
         return false;
@@ -179,7 +272,7 @@ async function checkDeletedUser(username, numericId = null) {
     }
 }
 
-// 1. إنشاء حساب جديد في Firebase (محسّن ومتوافق)
+// ===== إنشاء حساب جديد =====
 document.getElementById('regForm').addEventListener('submit', async function(e) {
     e.preventDefault();
     
@@ -201,16 +294,13 @@ document.getElementById('regForm').addEventListener('submit', async function(e) 
     }
     
     try {
-        // ===== التحقق من اسم المستخدم المحذوف =====
         const isDeleted = await checkDeletedUser(username);
         if (isDeleted) {
             showMessage('❌ تم حذف هذا الحساب أو حظره مسبقاً ❌', 'error');
             return;
         }
         
-        // التحقق من عدم وجود المستخدم مسبقاً في المستخدمين النشطين
         const snapshot = await database.ref('users').orderByChild('username').equalTo(username).once('value');
-        
         if (snapshot.exists()) {
             showMessage('❌ اسم المستخدم موجود بالفعل', 'error');
             return;
@@ -221,7 +311,6 @@ document.getElementById('regForm').addEventListener('submit', async function(e) 
         let isUnique = false;
         let attempts = 0;
         
-        // التأكد من أن الـ ID فريد
         while (!isUnique && attempts < 10) {
             numericId = generateNumericId();
             const idCheck = await database.ref('users').orderByChild('numericId').equalTo(numericId).once('value');
@@ -238,7 +327,6 @@ document.getElementById('regForm').addEventListener('submit', async function(e) 
             return;
         }
         
-        // بيانات المستخدم الجديد - مع جميع الحقول المطلوبة
         const newUser = {
             numericId: numericId,
             username: username,
@@ -265,17 +353,15 @@ document.getElementById('regForm').addEventListener('submit', async function(e) 
             updatedAt: new Date().toISOString()
         };
         
-        // حفظ في Firebase
         const newUserRef = database.ref('users').push();
         await newUserRef.set(newUser);
-        
         const userId = newUserRef.key;
         
-        showMessage(`✅ تم إنشاء الحساب بنجاح!<br>معرفك: <b>${numericId}</b>`, 'success');
+        showMessage(`✅ تم إنشاء الحساب بنجاح!<br>معرفك: <b>${numericId}</b><br>جاري تسجيل الدخول...`, 'success');
         
-        // ===== حفظ بيانات المستخدم في localStorage بشكل متوافق مع صفحة الإعدادات =====
+        // 🔥 تسجيل دخول تلقائي
         localStorage.setItem('currentUser', JSON.stringify({
-            id: numericId, // 🔴 مهم: نستخدم numericId بدلاً من userId
+            id: numericId,
             numericId: numericId,
             username: username,
             nickname: username,
@@ -288,7 +374,7 @@ document.getElementById('regForm').addEventListener('submit', async function(e) 
             createdAt: new Date().toISOString()
         }));
         
-        // ===== حذف بيانات المستخدم من الجدول المحذوفين إذا كان موجوداً =====
+        // حذف من جدول المحذوفين لو موجود
         const deletedSnapshot = await database.ref('deleted_users').orderByChild('username').equalTo(username).once('value');
         if (deletedSnapshot.exists()) {
             deletedSnapshot.forEach(async (childSnapshot) => {
@@ -296,10 +382,10 @@ document.getElementById('regForm').addEventListener('submit', async function(e) 
             });
         }
         
-        // الانتقال للصفحة الرئيسية بعد 2 ثانية
+        // 🔥 توجيه لصفحة MarketPlace
         setTimeout(() => {
-            window.location.href = 'home.html';
-        }, 2000);
+            window.location.href = 'MarketPlace.html';
+        }, 1500);
         
     } catch (error) {
         showMessage('❌ خطأ في التسجيل: ' + error.message, 'error');
@@ -307,7 +393,7 @@ document.getElementById('regForm').addEventListener('submit', async function(e) 
     }
 });
 
-// 2. تسجيل الدخول من Firebase (محسّن ومتوافق)
+// ===== تسجيل الدخول =====
 document.getElementById('loginForm').addEventListener('submit', async function(e) {
     e.preventDefault();
     
@@ -325,14 +411,12 @@ document.getElementById('loginForm').addEventListener('submit', async function(e
     }
     
     try {
-        // ===== التحقق من أن المستخدم ليس محذوفاً =====
         const isDeleted = await checkDeletedUser(username);
         if (isDeleted) {
             showMessage('❌ هذا الحساب تم حذفه أو حظره نهائياً ❌', 'error', 'loginMessage');
             return;
         }
         
-        // البحث عن المستخدم في Firebase
         const snapshot = await database.ref('users').orderByChild('username').equalTo(username).once('value');
         
         if (!snapshot.exists()) {
@@ -369,11 +453,9 @@ document.getElementById('loginForm').addEventListener('submit', async function(e
                     const days = Math.floor(diff / (1000 * 60 * 60 * 24));
                     const hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
                     message += `\nينتهي بعد: ${days} يوم و ${hours} ساعة`;
-                    
                     alert(message);
                     return;
                 } else {
-                    // فك الحظر التلقائي لأن المدة انتهت
                     await database.ref('users/' + userId).update({
                         isBanned: false,
                         banExpiry: "",
@@ -389,9 +471,9 @@ document.getElementById('loginForm').addEventListener('submit', async function(e
             }
         }
         
-        // ===== حفظ بيانات المستخدم في localStorage بشكل متوافق مع صفحة الإعدادات =====
+        // حفظ بيانات المستخدم
         localStorage.setItem('currentUser', JSON.stringify({
-            id: foundUser.numericId, // 🔴 مهم: نستخدم numericId بدلاً من userId
+            id: foundUser.numericId,
             numericId: foundUser.numericId,
             username: foundUser.username,
             nickname: foundUser.nickname || foundUser.username,
@@ -406,10 +488,10 @@ document.getElementById('loginForm').addEventListener('submit', async function(e
         
         showMessage('✅ تم تسجيل الدخول بنجاح', 'success', 'loginMessage');
         
-        // توجيه للصفحة الرئيسية
+        // 🔥 توجيه لصفحة MarketPlace
         setTimeout(() => {
             window.location.href = 'MarketPlace.html';
-        }, 1500);
+        }, 1200);
         
     } catch (error) {
         showMessage('❌ خطأ في الدخول: ' + error.message, 'error', 'loginMessage');
@@ -417,51 +499,40 @@ document.getElementById('loginForm').addEventListener('submit', async function(e
     }
 });
 
-// ===== دالة مزامنة البيانات (محسنة لمنع التكرار) =====
+// ===== مزامنة البيانات =====
 async function syncWithLocalStorage() {
     try {
         if (!database) return;
-        
         const localUsers = JSON.parse(localStorage.getItem('app_users')) || [];
-        
         if (localUsers.length === 0) return;
         
-        console.log(`📦 جاري مزامنة ${localUsers.length} مستخدم من localStorage`);
-        
+        console.log(`📦 جاري مزامنة ${localUsers.length} مستخدم`);
         let syncedCount = 0;
         let skippedCount = 0;
         
         for (const user of localUsers) {
             try {
-                // التحقق إذا كان المستخدم محذوفاً
                 if (await checkDeletedUser(user.username, user.numericId)) {
-                    console.log(`⏭️ تخطي مستخدم محذوف: ${user.username}`);
                     skippedCount++;
                     continue;
                 }
                 
-                // التحقق إذا كان المستخدم موجود بالفعل في Firebase
                 const snapshot = await database.ref('users').orderByChild('username').equalTo(user.username).once('value');
-                
                 if (snapshot.exists()) {
-                    console.log(`✅ المستخدم موجود بالفعل: ${user.username}`);
                     skippedCount++;
                     continue;
                 }
                 
-                // إنشاء ID رقمي جديد إذا لم يكن موجوداً
                 let numericId = user.numericId;
                 if (!numericId || numericId.toString().length < 6) {
                     numericId = generateNumericId();
                 }
                 
-                // التأكد من أن الـ ID فريد
                 const idCheck = await database.ref('users').orderByChild('numericId').equalTo(numericId).once('value');
                 if (idCheck.exists()) {
-                    numericId = generateNumericId(); // إنشاء ID جديد
+                    numericId = generateNumericId();
                 }
                 
-                // إضافة المستخدم إلى Firebase
                 const newUserRef = database.ref('users').push();
                 await newUserRef.set({
                     numericId: numericId,
@@ -489,47 +560,36 @@ async function syncWithLocalStorage() {
                     updatedAt: new Date().toISOString()
                 });
                 
-                console.log(`✅ تمت مزامنة: ${user.username} (ID: ${numericId})`);
                 syncedCount++;
-                
-                // حذف المستخدم من localStorage بعد المزامنة الناجحة
                 localUsers.splice(localUsers.indexOf(user), 1);
-                
             } catch (error) {
                 console.error(`❌ خطأ في مزامنة ${user.username}:`, error);
             }
         }
         
-        // تحديث localStorage بدون المستخدمين الذين تمت مزامنتهم
         localStorage.setItem('app_users', JSON.stringify(localUsers));
-        
         if (syncedCount > 0) {
-            console.log(`🎉 تمت مزامنة ${syncedCount} مستخدم بنجاح (تم تخطي ${skippedCount})`);
+            console.log(`🎉 تمت مزامنة ${syncedCount} مستخدم (تم تخطي ${skippedCount})`);
         }
-        
     } catch (error) {
         console.error('❌ خطأ في مزامنة البيانات:', error);
     }
 }
 
-// ===== دالة تنظيف المستخدمين المكررين من Firebase =====
+// ===== تنظيف المستخدمين المكررين =====
 async function cleanDuplicateUsers() {
     if (!database) return;
-    
     try {
         const snapshot = await database.ref('users').once('value');
-        
         if (!snapshot.exists()) return;
         
         const users = snapshot.val();
         const usernames = new Set();
         const duplicates = [];
         
-        // اكتشاف المستخدمين المكررين
         for (const userId in users) {
             const user = users[userId];
             const username = user.username;
-            
             if (usernames.has(username)) {
                 duplicates.push({ userId, username });
             } else {
@@ -537,16 +597,13 @@ async function cleanDuplicateUsers() {
             }
         }
         
-        // حذف المكررات (باستثناء أول ظهور)
         for (const dup of duplicates) {
-            console.log(`🗑️ حذف مستخدم مكرر: ${dup.username} (${dup.userId})`);
             await database.ref('users/' + dup.userId).remove();
         }
         
         if (duplicates.length > 0) {
             console.log(`✅ تم حذف ${duplicates.length} مستخدم مكرر`);
         }
-        
     } catch (error) {
         console.error('❌ خطأ في تنظيف المستخدمين المكررين:', error);
     }
@@ -554,46 +611,31 @@ async function cleanDuplicateUsers() {
 
 // ===== تهيئة الصفحة =====
 window.onload = async function() {
+    // ✅ لو المستخدم مسجل دخول بالفعل، وجّه للمتجر
+    const existingUser = localStorage.getItem('currentUser');
+    if (existingUser) {
+        try {
+            const u = JSON.parse(existingUser);
+            if (u && u.numericId) {
+                window.location.href = 'MarketPlace.html';
+                return;
+            }
+        } catch (e) {}
+    }
+
     try {
         if (database) {
             console.log('🔄 جاري تهيئة الصفحة...');
-            
-            // تنظيف المستخدمين المكررين (مرة واحدة)
             await cleanDuplicateUsers();
-            
-            // مزامنة البيانات من localStorage
             await syncWithLocalStorage();
-            
-            // تحميل بيانات المزامنة
-            loadSyncStats();
         }
     } catch (error) {
         console.error('❌ خطأ في تهيئة الصفحة:', error);
     }
 };
 
-// ===== تحميل إحصائيات المزامنة =====
-function loadSyncStats() {
-    try {
-        const syncStats = JSON.parse(localStorage.getItem('sync_stats')) || { lastSync: null, syncedCount: 0 };
-        
-        if (syncStats.lastSync) {
-            const lastSyncDate = new Date(syncStats.lastSync);
-            const now = new Date();
-            const diffHours = Math.floor((now - lastSyncDate) / (1000 * 60 * 60));
-            
-            if (diffHours > 24) {
-                console.log('🔄 جاهز للمزامنة (آخر مزامنة قبل أكثر من 24 ساعة)');
-            }
-        }
-    } catch (error) {
-        console.error('Error loading sync stats:', error);
-    }
-}
-
 // ===== اختصارات لوحة المفاتيح =====
 document.addEventListener('keydown', function(e) {
-    // Ctrl+Shift+L لتسجيل الدخول كمسؤول (للاختبار)
     if (e.ctrlKey && e.shiftKey && e.key === 'L') {
         e.preventDefault();
         document.getElementById('loginUser').value = 'admin';
@@ -601,7 +643,6 @@ document.addEventListener('keydown', function(e) {
         document.getElementById('loginForm').dispatchEvent(new Event('submit'));
     }
     
-    // Ctrl+Shift+R للانتقال للتسجيل
     if (e.ctrlKey && e.shiftKey && e.key === 'R') {
         e.preventDefault();
         if (document.getElementById('registerSection').classList.contains('hidden')) {
@@ -610,14 +651,13 @@ document.addEventListener('keydown', function(e) {
     }
 });
 
-// ===== دالة للتحقق من حالة الاتصال =====
+// ===== التحقق من الاتصال =====
 setInterval(() => {
     if (!database) {
         console.warn('⚠️ فقد الاتصال بقاعدة البيانات');
-        showMessage('⚠️ فقد الاتصال بقاعدة البيانات. يرجى تحديث الصفحة', 'error');
+        showMessage('⚠️ فقد الاتصال بقاعدة البيانات. يرجى تحديث الصفحة', 'error', 'loginMessage');
     }
 }, 30000);
 </script>
 </body>
 </html>
-
